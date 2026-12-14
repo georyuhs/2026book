@@ -27,7 +27,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 
 /* 상단 바 */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topbar .wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar .wrap{max-width:960px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--brown);min-width:0}
 .brand i{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -46,18 +46,13 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* 히어로 */
-.hero{position:relative;padding:64px 0 50px;overflow:hidden;
+.hero{position:relative;padding:76px 0 56px;
   background:
-    radial-gradient(ellipse 55% 75% at 92% 12%, rgba(246,196,40,.34), transparent 62%),
-    radial-gradient(ellipse 40% 55% at 100% 78%, rgba(217,93,36,.15), transparent 66%),
-    radial-gradient(ellipse 55% 60% at 58% -8%, rgba(220,235,250,.95), transparent 66%),
-    radial-gradient(ellipse 70% 90% at 0% 100%, var(--cream), transparent 70%),
-    #fff}
-.hero-art{position:absolute;right:-24px;top:-14px;width:360px;height:340px;pointer-events:none}
-.hero-art .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
-.hero-art .leaf:nth-of-type(2n){animation-duration:9s;animation-delay:-2s}
-.hero-art .leaf:nth-of-type(3n){animation-duration:11s;animation-delay:-4s}
-@keyframes sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(6deg) translateY(4px)}}
+    linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),
+    radial-gradient(ellipse 42% 120% at 90% 0%, rgba(246,196,40,.26), transparent 70%),
+    radial-gradient(ellipse 30% 80% at 100% 90%, rgba(217,93,36,.09), transparent 70%),
+    radial-gradient(ellipse 55% 110% at 35% -30%, rgba(220,235,250,.85), transparent 72%),
+    #FDFBF5}
 .hero .kicker{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brown);margin:0 0 56px}
 .hero .kicker:before{content:"";width:18px;height:2px;background:var(--gold)}
 /* 교과서 중앙 육각 화이트 라벨 모티브 */
@@ -71,12 +66,6 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .hero h1 b{color:var(--orange);font-weight:800}
 .hero p.sub{position:relative;z-index:1;margin:14px 0 0;font-size:clamp(16px,2.6vw,20px);font-weight:600;color:var(--brown);letter-spacing:-0.03em}
 .hero p.sub .hl{font-weight:600}
-.strip{position:absolute;left:0;right:0;bottom:0;display:flex;height:5px}
-.strip i{display:block;height:100%}
-.strip i:nth-child(1){flex:40;background:var(--gold2)}
-.strip i:nth-child(2){flex:24;background:var(--orange)}
-.strip i:nth-child(3){flex:18;background:var(--sage)}
-.strip i:nth-child(4){flex:18;background:var(--sky)}
 
 /* 학생 정보 */
 .ids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:34px 0;border-bottom:1px solid var(--line)}
@@ -102,11 +91,12 @@ input[type=date].inp{cursor:pointer}
 .quote p{margin:0;line-height:1.95;font-size:14.5px}
 .hl{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:700;color:var(--brown);padding:0 1px}
 /* 안내 01: 좋은 탐구 활동이란? */
-.criteria{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.criteria>div{border-top:2px solid var(--brown);padding:16px 2px 0}
-.criteria h3{margin:0 0 8px;font-size:17px;font-weight:800;color:var(--brown);display:flex;gap:8px;align-items:baseline;letter-spacing:-0.03em}
+.criteria{margin-top:24px;border-bottom:1px solid var(--line)}
+.criteria>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding:22px 2px}
+.criteria>div:first-child{border-top:2px solid var(--brown)}
+.criteria h3{align-self:start;margin:0;font-size:17px;font-weight:800;color:var(--brown);display:flex;gap:8px;align-items:baseline;letter-spacing:-0.03em}
 .criteria h3 em{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--gold);padding:1px 7px;border-radius:2px}
-.criteria p{margin:0;font-size:13.5px;line-height:1.85}
+.criteria p{margin:0;font-size:14.5px;line-height:1.95;text-align:left}
 .conclusion{margin:26px 0 0;padding:16px 20px;background:var(--cream);border:1px solid var(--line);font-size:14.5px;line-height:1.9}
 .g-sub{margin:36px 0 10px;font-size:17px;font-weight:800;color:var(--brown);letter-spacing:-0.03em;display:flex;align-items:center;gap:8px}
 .g-sub:before{content:"";width:6px;height:6px;background:var(--orange);transform:rotate(45deg)}
@@ -341,21 +331,23 @@ input[type=date].inp{cursor:pointer}
 .sh-query{display:flex;align-items:baseline;gap:10px;padding:10px 14px;background:var(--cream);border-left:3px solid var(--gold);font-size:12px;font-weight:700;color:var(--muted)}
 .sh-query b{font-size:15px;color:var(--brown)}
 .sh-query b.is-empty{font-size:13px;font-weight:500;color:var(--muted)}
-.sh-engines{display:flex;flex-direction:column;gap:8px}
-.eg{display:grid;grid-template-columns:112px repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.eg-name{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--brown);white-space:nowrap}
-.eg-name:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage)}
-.sh-legend{margin:0;font-size:11.5px;color:var(--muted)}
+.sh-engines{display:flex;flex-direction:column;border-top:2px solid var(--brown)}
+.eg{display:grid;grid-template-columns:128px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;padding:14px 0;border-bottom:1px solid var(--line)}
+.eg-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--brown);white-space:nowrap;letter-spacing:-0.03em}
+.eg-name:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage);flex:none}
+.sh-body>.sh-engines{margin-top:18px}
+.sh-engines+.sh-legend{margin-top:16px}
+.sh-legend{margin:0;font-size:12.5px;line-height:1.75;color:#5E4E3E}
 .tag-q,.eng.can-search small:after{display:inline-block;padding:0 6px;margin-right:4px;border-radius:2px;background:var(--gold2);color:#2b1a0e;font-size:10px;font-weight:800;font-style:normal;line-height:1.7}
-.eng.can-search small:after{content:"검색어로 바로 검색";margin:3px 0 0;display:table}
-.eng{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--field);border-radius:2px;text-decoration:none;color:var(--brown);background:#fff;transition:border-color .15s,background .15s}
-.eng b{font-size:13px;font-weight:800}
-.eng b:after{content:" ↗"}
-.eng small{font-size:10.5px;color:var(--muted);line-height:1.4}
+.eng.can-search small:after{content:"검색어로 바로 검색";margin:6px 0 0;display:table}
+.eng{display:flex;flex-direction:column;gap:3px;padding:12px 14px;min-width:0;border:1px solid var(--field);border-radius:2px;text-decoration:none;color:var(--brown);background:#fff;transition:border-color .15s,background .15s}
+.eng b{font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-0.02em}
+.eng b:after{content:"\00a0↗"}
+.eng small{font-size:12.5px;color:#6E5E4C;line-height:1.5}
 .eng:hover{border-color:var(--brown);background:var(--cream)}
 .eng.deep{border-style:dashed}
 .eng.can-search{border-color:var(--gold)}
-.sh-tip{margin:0;font-size:12px;line-height:1.7;color:#000}
+.sh-tip{margin:0;font-size:13px;line-height:1.8;color:#000}
 .sh-tip b{color:var(--orange);margin-right:6px}
 .ai-note{margin:0 0 22px;padding:12px 16px;background:#FFF4EE;border-left:3px solid var(--orange);font-size:13px;line-height:1.75}
 .ai-note b{color:var(--orange);margin-right:6px}
@@ -426,12 +418,17 @@ footer:before{content:"";display:block;width:8px;height:8px;margin:0 auto 12px;b
 #toast.show{opacity:1;transform:none}
 
 @media (max-width:720px){
-  .hero{padding-top:44px}.hero .kicker{margin-bottom:28px}.hero-art{opacity:.45;right:-140px}
+  .hero{padding-top:44px}.hero .kicker{margin-bottom:28px}
   .badge{position:relative;top:auto;right:auto;margin-bottom:18px}
-  .ids,.cols3,.flow,.criteria,.unit-summary{grid-template-columns:1fr}
+  .ids,.cols3,.flow,.unit-summary{grid-template-columns:1fr}
+  .criteria>div{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}
+  .editorial-prose{text-align:left}
   .narrow>li .inp{max-width:none!important}
   #unit-selector-container .chip-wrap,.checklist,.sides{grid-template-columns:1fr}
-  .eg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eg{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;padding:14px 0 16px}
+  .eg-name{grid-column:1/-1;font-size:14.5px}
+  .eng{padding:11px 12px}
+  .eng b{font-size:13.5px}
   .step-head small{margin-left:0;width:100%}
   .flow>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:14px;padding-top:16px}
   .gallery{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
@@ -439,19 +436,27 @@ footer:before{content:"";display:block;width:8px;height:8px;margin:0 auto 12px;b
   .brand small{display:none}
   .quote{padding:18px}
 }
+/* 모바일 상단 바: 버튼 4개를 한 줄에 */
+@media (max-width:720px){
+  .topbar .wrap{min-height:0;padding:6px 8px}
+  .topbar .brand{display:none}
+  .topbar .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}
+  .topbar .actions .btn{height:auto;min-height:44px;min-width:0;padding:4px 2px;justify-content:center;text-align:center;white-space:normal;word-break:keep-all;font-size:11px;line-height:1.3}
+  .topbar .actions .btn svg{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* 인쇄 / PDF */
 @page{size:A4 portrait;margin:15mm}
 @media print{
   html,body{font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .no-print,#toast,.topbar,.hero-art{display:none!important}
+  .no-print,#toast,.topbar{display:none!important}
   .wrap{max-width:100%;padding:0}
   .hero{padding:0 0 16px;background:#fff}
   .hero .kicker{margin-bottom:14px}
   .badge{top:0}
   .hero h1{font-size:24pt}.hero p.sub{font-size:11pt;margin-top:6px}
-  .strip{height:3px}
+  .hero{border-bottom:1px solid var(--line)}
   .ids{padding:16px 0}
   .inp,.txt,.sel{display:none!important}
   .print-mirror{display:block!important}
@@ -508,35 +513,14 @@ footer:before{content:"";display:block;width:8px;height:8px;margin:0 auto 12px;b
   </div>
 </header>
 
-<main class="wrap">
-
-  <section class="hero">
-    <svg class="hero-art" viewBox="0 0 360 340" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="g-sun" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#F6C428" stop-opacity=".38"/>
-          <stop offset="1" stop-color="#F6C428" stop-opacity="0"/>
-        </radialGradient>
-        <!-- 은행잎 실루엣 -->
-        <symbol id="ginkgo" viewBox="0 0 40 44">
-          <path d="M20 43 C20.4 36 20.3 31 20 25.5 C12.5 24.6 4.6 18.8 2.4 9.6 C8.6 4.4 15.6 4 18.9 7.4 L20 13.2 L21.1 7.4 C24.4 4 31.4 4.4 37.6 9.6 C35.4 18.8 27.5 24.6 20 25.5" />
-        </symbol>
-      </defs>
-      <circle cx="200" cy="140" r="78" fill="url(#g-sun)"/>
-      <circle cx="200" cy="140" r="132" stroke="#E7DFD2" stroke-opacity=".9"/>
-      <circle cx="200" cy="140" r="98" stroke="#E09F00" stroke-opacity=".35" stroke-dasharray="2 6"/>
-      <ellipse cx="200" cy="160" rx="196" ry="56" transform="rotate(-12 200 160)" stroke="#4A2E1B" stroke-opacity=".16"/>
-      <circle cx="300" cy="104" r="3.5" fill="#D95D24"/>
-      <circle cx="96" cy="212" r="2.5" fill="#7F9648"/>
-      <g class="leaf"><use href="#ginkgo" x="220" y="40" width="46" height="50" fill="#F6C428" transform="rotate(18 243 65)"/></g>
-      <g class="leaf"><use href="#ginkgo" x="150" y="104" width="34" height="38" fill="#E09F00" transform="rotate(-28 167 123)"/></g>
-      <g class="leaf"><use href="#ginkgo" x="276" y="168" width="30" height="33" fill="#D95D24" fill-opacity=".85" transform="rotate(42 291 184)"/></g>
-      <g class="leaf"><use href="#ginkgo" x="196" y="214" width="24" height="27" fill="#F6C428" fill-opacity=".8" transform="rotate(-60 208 227)"/></g>
-    </svg>
+<section class="hero">
+  <div class="wrap">
     <p class="kicker">은행고 통합사회 학기말 탐구활동</p>
     <h1>독서 연계 심화탐구 계획서<b>.</b></h1>
-    <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  </section>
+  </div>
+</section>
+
+<main class="wrap">
 
   <section class="ids avoid-break" aria-label="학생 정보">
     <div>
